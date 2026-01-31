@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная страница</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00dbde, #fc00ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a0a0c0;
+            margin-bottom: 20px;
+        }
+        
+        .nav-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .nav-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .nav-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .nav-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #6ee7b7;
+            border-bottom: 2px solid rgba(110, 231, 183, 0.3);
+            padding-bottom: 8px;
+        }
+        
+        .nav-card p {
+            color: #b0b0d0;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        
+        .nav-link {
+            display: inline-block;
+            background: linear-gradient(90deg, #4776E6, #8E54E9);
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        .nav-link:hover {
+            background: linear-gradient(90deg, #8E54E9, #4776E6);
+            box-shadow: 0 5px 15px rgba(142, 84, 233, 0.4);
+        }
+        
+        .image-gallery {
+            margin-top: 50px;
+        }
+        
+        .image-gallery h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            color: #f8b500;
+        }
+        
+        .image-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .image-item {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 180px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .image-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .image-placeholder {
+            background: linear-gradient(45deg, #4776E6, #8E54E9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #a0a0c0;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .nav-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .image-container {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Мой сайт с навигацией</h1>
+            <p class="subtitle">Переход ко всем HTML страницам проекта</p>
+            <p>Ниже представлены все доступные страницы для перехода. Нажмите на кнопку, чтобы открыть нужную страницу.</p>
+        </header>
+        
+        <main>
+            <div class="nav-container">
+                <div class="nav-card">
+                    <h2>Главная страница</h2>
+                    <p>Текущая страница - центральный узел навигации по всему сайту.</p>
+                    <a href="index.html" class="nav-link">Открыть index.html</a>
+                </div>
+                
+                <div class="nav-card">
+                    <h2>Страница Lev</h2>
+                    <p>Переход на страницу Lev.html с контентом, связанным с Lev.</p>
+                    <a href="Lev.html" class="nav-link">Открыть Lev.html</a>
+                </div>
+                
+                <div class="nav-card">
+                    <h2>Личная страница</h2>
+                    <p>Переход на страницу me.html с персональной информацией.</p>
+                    <a href="me.html" class="nav-link">Открыть me.html</a>
+                </div>
+                
+                <div class="nav-card">
+                    <h2>Мемы</h2>
+                    <p>Переход на страницу meme.html с коллекцией мемов.</p>
+                    <a href="meme.html" class="nav-link">Открыть meme.html</a>
+                </div>
+                
+                <div class="nav-card">
+                    <h2>Тестовая страница</h2>
+                    <p>Переход на тестовую страницу test.html для экспериментов.</p>
+                    <a href="test.html" class="nav-link">Открыть test.html</a>
+                </div>
+                
+                <div class="nav-card">
+                    <h2>Искусственный интеллект</h2>
+                    <p>Переход на страницу ИИ.html с информацией об искусственном интеллекте.</p>
+                    <a href="ИИ.html" class="nav-link">Открыть ИИ.html</a>
+                </div>
+            </div>
+            
+            <div class="image-gallery">
+                <h2>Изображения на сайте</h2>
+                <div class="image-container">
+                    <div class="image-item">
+                        <div class="image-placeholder">Gametiles COM</div>
+                    </div>
+                    <div class="image-item">
+                        <div class="image-placeholder">PUBG Mobile</div>
+                    </div>
+                    <div class="image-item">
+                        <div class="image-placeholder">Images</div>
+                    </div>
+                    <div class="image-item">
+                        <div class="image-placeholder">Без названия</div>
+                    </div>
+                </div>
+                <p style="text-align: center; margin-top: 20px; color: #a0a0c0;">Это примеры изображений из вашего списка файлов</p>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Все права защищены &copy; 2023 | Навигация по всем HTML страницам проекта</p>
+            <p style="margin-top: 10px;">CSS стили включены непосредственно в index.html</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Добавляем интерактивности кнопкам
+        document.addEventListener('DOMContentLoaded', function() {
+            const links = document.querySelectorAll('.nav-link');
+            
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // Добавляем анимацию нажатия
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                    
+                    // Проверяем, существует ли страница
+                    const href = this.getAttribute('href');
+                    if (href !== 'index.html') {
+                        // В реальном проекте здесь можно добавить проверку существования файла
+                        console.log(`Переход на: ${href}`);
+                    }
+                });
+            });
+            
+            // Динамическая загрузка названий файлов
+            const imagePlaceholders = document.querySelectorAll('.image-placeholder');
+            const imageNames = ['gametiles_com.tencent.ig.jpg', 'PlayerUnknown_s_Battlegrounds_Mobile.jpg', 'images.jpg', 'Без названия (1).jpg'];
+            
+            imagePlaceholders.forEach((placeholder, index) => {
+                if (index < imageNames.length) {
+                    placeholder.textContent = imageNames[index];
+                }
+            });
+        });
+    </script>
+</body>
+</html>
